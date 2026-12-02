@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-top: 80px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 18px;
+    margin-bottom: 50px;
+}
+
+.tool-card {
+    background: #1e293b;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.tool-card h2 {
+    margin-bottom: 15px;
+}
+
+.tool-card p {
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+form {
+    margin-top: 25px;
+}
+
+input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #0f172a;
+    color: white;
+    font-size: 16px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+input[type="password"]:focus {
+    border-color: #3b82f6;
+}
+
+.result {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #0f172a;
+    text-align: left;
+}
+
+.result h2 {
+    margin-bottom: 15px;
+}
+
+.result p {
+    margin: 8px 0;
+}
+
+.result h3 {
+    margin-top: 20px;
+    font-size: 22px;
+}
+.warning {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #451a03;
+    color: #fbbf24;
+}
+
+.success {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #052e16;
+    color: #4ade80;
+}
+.score-bar {
+    width: 100%;
+    height: 15px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.score-fill {
+    height: 100%;
+    background: #22c55e;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.score-text {
+    text-align: center;
+    margin-top: 8px;
+    font-weight: bold;
+}
+.requirements {
+    margin-top: 20px;
+}
+
+.requirement-pass,
+.requirement-fail {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.requirement-pass {
+    background: #052e16;
+    color: #4ade80;
+}
+
+.requirement-fail {
+    background: #450a0a;
+    color: #f87171;
+}

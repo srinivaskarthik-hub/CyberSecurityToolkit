@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberSecurity Toolkit</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>CyberSecurity Toolkit</h1>
+
+        <p class="subtitle">
+            Your beginner-friendly cybersecurity tools
+        </p>
+
+
+        <div class="tool-card">
+
+            <h2>🔐 Password Strength Checker</h2>
+
+            <p>
+                Enter a test password to analyze its basic security characteristics.
+            </p>
+
+
+            <!-- Password form -->
+
+            <form action="/check" method="POST">
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter a test password"
+                    required
+                >
+
+                <button type="submit">
+                    Check Password
+                </button>
+
+            </form>
+
+
+            {% if result %}
+
+            <div class="result">
+
+                <h2>Result</h2>
+                {% if result.is_common %}
+    <div class="warning">
+        ⚠️ Warning: This is a commonly used password.
+    </div>
+{% else %}
+    <div class="success">
+        ✓ This password was not found in our small common-password list.
+    </div>
+{% endif %}
+
+                <p>
+                    Password Length:
+                    {{ result.length }}
+                </p>
+
+                <div class="requirements">
+
+    <div class="{{ 'requirement-pass' if result.has_upper else 'requirement-fail' }}">
+        {{ "✓" if result.has_upper else "✗" }}
+        Uppercase Letter
+    </div>
+
+    <div class="{{ 'requirement-pass' if result.has_lower else 'requirement-fail' }}">
+        {{ "✓" if result.has_lower else "✗" }}
+        Lowercase Letter
+    </div>
+
+    <div class="{{ 'requirement-pass' if result.has_digit else 'requirement-fail' }}">
+        {{ "✓" if result.has_digit else "✗" }}
+        Number
+    </div>
+
+    <div class="{{ 'requirement-pass' if result.has_special else 'requirement-fail' }}">
+        {{ "✓" if result.has_special else "✗" }}
+        Special Character
+    </div>
+
+</div>
+
+                <p>
+    Security Score:
+    {{ result.score }} / 7
+</p>
+
+<div class="score-bar" data-score="{{ result.score_percentage }}">
+    <div
+        class="score-fill">
+    </div>
+</div>
+
+<script>
+    const scoreBar = document.querySelector('.score-bar');
+    const scoreFill = document.querySelector('.score-fill');
+    scoreFill.style.width = `${scoreBar.dataset.score}%`;
+</script>
+
+<p class="score-text">
+    {{ result.score_percentage }}%
+</p>
+
+<h3>
+    Strength:
+    {{ result.strength }}
+</h3>
+
+</div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
